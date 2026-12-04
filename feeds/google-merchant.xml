@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>Scruff Relief</title>
+    <link>https://scruffrelief.com/</link>
+    <description>Scruff Relief product feed</description>
+    <item>
+      <g:id>SR-BEARD-OIL-1OZ</g:id>
+      <g:title>Scruff Relief Beard Oil, Unscented Squalane Beard Oil for Acne-Prone, Dandruff-Prone, Itchy Beards, Malassezia-Safe, 1 fl oz</g:title>
+      <g:description>Beard oil without the acne, dandruff or itch. Most beard oils are built on plant oils that feed the yeast living on your skin. Scruff Relief is built on ultra-refined, micropore-filtered squalane, a non-comedogenic oil that skin yeast cannot feed on. Malassezia-safe. Unscented, non-greasy and fast-absorbing, with no added scent, coloring or dyes. Made without coconut, argan, jojoba, castor or olive oil and without shea butter. 1 fl oz (30 mL) frosted black glass dropper bottle. Cosmetic product.</g:description>
+      <g:link>https://scruffrelief.com/</g:link>
+      <g:image_link>https://scruffrelief.com/images/bottle.jpg</g:image_link>
+      <g:additional_image_link>https://scruffrelief.com/images/trio.jpg</g:additional_image_link>
+      <g:availability>in_stock</g:availability>
+      <g:price>28.99 USD</g:price>
+      <g:brand>Scruff Relief</g:brand>
+      <g:gtin>884400321060</g:gtin>
+      <g:condition>new</g:condition>
+      <g:google_product_category>Health &amp; Beauty &gt; Personal Care &gt; Shaving &amp; Grooming</g:google_product_category>
+      <g:product_type>Beard Care &gt; Beard Oil</g:product_type>
+      <g:gender>male</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:scent>Unscented</g:scent>
+      <g:size>1 fl oz</g:size>
+      <g:unit_pricing_measure>1 floz</g:unit_pricing_measure>
+      <g:product_highlight>Won't cause beard acne, dandruff or itch</g:product_highlight>
+      <g:product_highlight>Malassezia-safe squalane base</g:product_highlight>
+      <g:product_highlight>Unscented, with no added fragrance, coloring or dyes</g:product_highlight>
+      <g:product_highlight>Non-greasy and fast-absorbing</g:product_highlight>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Standard</g:service>
+        <g:price>5.95 USD</g:price>
+      </g:shipping>
+    </item>
+  </channel>
+</rss>
