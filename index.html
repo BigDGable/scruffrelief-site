@@ -252,8 +252,13 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
       <h2>Scruff Relief Beard Oil</h2>
       <div class="price">$28.99</div>
       <p class="lead">A soft, conditioned beard without the breakouts, flakes and itch regular beard oils leave behind. The base is ultra-refined, micropore-filtered squalane, finished with our own proprietary formulation. Squalane is non-comedogenic, so it won't clog pores, and nothing in the bottle feeds skin yeast.</p>
-      <a class="btn btn-dark" href="mailto:order@scruffrelief.com?subject=Scruff%20Relief%20order&amp;body=I%27d%20like%20to%20order%20Scruff%20Relief%20Beard%20Oil%20(1%20fl%20oz%2C%20%2428.99).%0D%0A%0D%0AQuantity%3A%20%0D%0AShipping%20name%3A%20%0D%0AShipping%20address%3A%20%0D%0A" style="min-height:58px">Order now</a>
-      <div class="fine"><div>1 fl oz (30 mL) frosted black glass dropper bottle</div><div>Email us your quantity and shipping address and we'll reply with payment details.</div></div>
+      <fieldset class="plans">
+        <legend class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Choose quantity</legend>
+        <div class="plan"><input type="radio" name="qty" id="qty-one" value="https://buy.stripe.com/aFacN5cVZdto6Oxe9qdUY00" checked><label for="qty-one"><strong>1 bottle</strong><span>$28.99 + $5.95 shipping</span></label></div>
+        <div class="plan"><input type="radio" name="qty" id="qty-multi" value="https://buy.stripe.com/8x25kD9JN60Wa0J4yQdUY01"><label for="qty-multi"><strong>2 or more</strong><span>$28.99 each · Free shipping</span></label></div>
+      </fieldset>
+      <a class="btn btn-dark" id="checkout-btn" href="https://buy.stripe.com/aFacN5cVZdto6Oxe9qdUY00" style="min-height:58px">Order now</a>
+      <div class="fine"><div>1 fl oz (30 mL) frosted black glass dropper bottle</div><div>Secure checkout by Stripe. Ships within the United States.</div></div>
     </div>
   </div>
 </section>
@@ -387,7 +392,7 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
       <details><summary>What's in it besides squalane?</summary><p>Squalane is the base. The rest is our own formulation, developed by our founder and screened so nothing in it feeds Malassezia. The full ingredient list is printed on every bottle.</p></details>
       <details><summary>Is it greasy?</summary><p>No. The squalane base is light and absorbs fast, with no film left on your skin or pillow.</p></details>
       <details><summary>What does it smell like?</summary><p>Nothing. There is no added scent.</p></details>
-      <details><summary>Where can I buy it?</summary><p>Order directly from us at <a href="mailto:order@scruffrelief.com">order@scruffrelief.com</a>. Send your quantity and shipping address and we'll reply with payment details. Scruff Relief is coming to Amazon soon too.</p></details>
+      <details><summary>Where can I buy it?</summary><p>Order directly from us in the <a href="#shop">shop</a> with secure card checkout. Shipping is $5.95 for one bottle and free on two or more, within the United States. Scruff Relief is coming to Amazon soon too. Questions? Email <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a>.</p></details>
     </div>
   </div>
 </section>
@@ -409,11 +414,11 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
   <div class="wrap signup">
     <div>
       <h2 style="font-size:clamp(24px,5vw,30px);letter-spacing:.06em">Order yours</h2>
-      <p style="font-size:16px;line-height:1.6;color:var(--grey)">$28.99 for a 1 fl oz bottle. Email us your quantity and shipping address and we'll reply with payment details.</p>
+      <p style="font-size:16px;line-height:1.6;color:var(--grey)">$28.99 for a 1 fl oz bottle. Shipping is $5.95, or free when you order two or more.</p>
     </div>
     <div style="display:flex;flex-direction:column;gap:10px">
-      <a class="btn btn-light" href="mailto:order@scruffrelief.com?subject=Scruff%20Relief%20order&amp;body=I%27d%20like%20to%20order%20Scruff%20Relief%20Beard%20Oil%20(1%20fl%20oz%2C%20%2428.99).%0D%0A%0D%0AQuantity%3A%20%0D%0AShipping%20name%3A%20%0D%0AShipping%20address%3A%20%0D%0A">Email your order</a>
-      <span style="font-size:14px;color:var(--grey)">order@scruffrelief.com</span>
+      <a class="btn btn-light" href="#shop">Order now</a>
+      <span style="font-size:14px;color:var(--grey)">Secure checkout by Stripe</span>
     </div>
   </div>
 </section>
@@ -427,5 +432,9 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
   <p style="line-height:1.6;max-width:860px">Scruff Relief is a cosmetic product. It is not intended to diagnose, treat, cure or prevent any disease. If you have a diagnosed skin condition, talk to your dermatologist before use. Patch test any new product. Questions, or a reaction to report? Email <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a>.</p>
   <div>© 2026 Scruff Relief · scruffrelief.com</div>
 </footer>
+<script>
+(function(){var b=document.getElementById('checkout-btn');if(!b)return;
+document.querySelectorAll('input[name="qty"]').forEach(function(r){r.addEventListener('change',function(){if(r.checked)b.href=r.value;});if(r.checked)b.href=r.value;});})();
+</script>
 </body>
 </html>
