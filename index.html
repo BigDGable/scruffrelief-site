@@ -286,7 +286,22 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
      "shippingDestination": {
       "@type": "DefinedRegion",
       "addressCountry": "US"
+     },
+     "deliveryTime": {
+      "@type": "ShippingDeliveryTime",
+      "handlingTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 2, "unitCode": "DAY"},
+      "transitTime": {"@type": "QuantitativeValue", "minValue": 1, "maxValue": 3, "unitCode": "DAY"}
      }
+    },
+    "hasMerchantReturnPolicy": {
+     "@type": "MerchantReturnPolicy",
+     "applicableCountry": "US",
+     "returnPolicyCountry": "US",
+     "returnPolicyCategory": "https://schema.org/MerchantReturnUnlimitedWindow",
+     "returnMethod": "https://schema.org/ReturnByMail",
+     "returnFees": "https://schema.org/FreeReturn",
+     "refundType": "https://schema.org/FullRefund",
+     "url": "https://scruffrelief.com/shipping-returns/"
     }
    }
   },
@@ -444,7 +459,7 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
         <div class="plan"><input type="radio" name="qty" id="qty-multi" value="https://buy.stripe.com/8x25kD9JN60Wa0J4yQdUY01"><label for="qty-multi"><strong>2 or more</strong><span>$28.99 each · Free shipping</span></label></div>
       </fieldset>
       <a class="btn btn-dark" id="checkout-btn" href="https://buy.stripe.com/aFacN5cVZdto6Oxe9qdUY00" style="min-height:58px">Order now</a>
-      <div class="fine"><div>1 fl oz (30 mL) frosted black glass dropper bottle</div><div>Secure checkout by Stripe. Ships within the United States.</div></div>
+      <div class="fine"><div>1 fl oz (30 mL) frosted black glass dropper bottle</div><div>Secure checkout by Stripe. Ships USPS Priority Mail within the United States. <a href="/shipping-returns/">100% hassle-free money-back guarantee</a>.</div></div>
     </div>
   </div>
 </section>
@@ -632,7 +647,7 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
 <footer class="wrap">
   <div class="foot-top">
     <a class="logo" href="#top"><svg width="18" height="23" aria-hidden="true"><use href="#mark"/></svg>SCRUFF RELIEF</a>
-    <div class="foot-links"><a href="#shop">Shop</a><a href="#learn">Learn</a><a href="/learn/">Guides</a><a href="#faq">FAQ</a><a href="mailto:support@scruffrelief.com">Contact</a></div>
+    <div class="foot-links"><a href="#shop">Shop</a><a href="#learn">Learn</a><a href="/learn/">Guides</a><a href="#faq">FAQ</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="mailto:support@scruffrelief.com">Contact</a></div>
   </div>
   <p style="line-height:1.6;max-width:860px">Scruff Relief is a cosmetic product. It is not intended to diagnose, treat, cure or prevent any disease. If you have a diagnosed skin condition, talk to your dermatologist before use. Patch test any new product. Questions, or a reaction to report? Email <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a>.</p>
   <div>© 2026 Scruff Relief · scruffrelief.com</div>
