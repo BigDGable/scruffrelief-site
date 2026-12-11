@@ -27,11 +27,6 @@
       <g:product_highlight>Malassezia-safe squalane base</g:product_highlight>
       <g:product_highlight>Unscented, with no added fragrance, coloring or dyes</g:product_highlight>
       <g:product_highlight>Non-greasy and fast-absorbing</g:product_highlight>
-      <g:shipping>
-        <g:country>US</g:country>
-        <g:service>Standard</g:service>
-        <g:price>5.95 USD</g:price>
-      </g:shipping>
     </item>
   </channel>
 </rss>
