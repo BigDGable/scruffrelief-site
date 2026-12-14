@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beard Check: Is Your Beard Oil Causing Your Itch, Flakes or Breakouts? | Scruff Relief</title>
+<meta name="description" content="A free 60-second beard check. Answer seven questions and paste your beard oil's ingredients to see what's likely behind your beard itch, dandruff or breakouts, with a 30-day plan.">
+<link rel="canonical" href="https://scruffrelief.com/beard-check/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Scruff Relief">
+<meta property="og:title" content="Beard Check: Is your beard oil the problem?">
+<meta property="og:description" content="Seven questions and an ingredient scan. Find out what's likely behind your beard itch, flakes or breakouts, and get a 30-day plan.">
+<meta property="og:url" content="https://scruffrelief.com/beard-check/">
+<meta property="og:image" content="https://scruffrelief.com/images/trio.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/learn.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Scruff Relief Beard Check",
+   "url": "https://scruffrelief.com/beard-check/",
+   "applicationCategory": "HealthApplication",
+   "operatingSystem": "Any",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "description": "A free quiz and beard oil ingredient checker that flags oils that feed Malassezia yeast, fragrance allergens and pore-clogging butters, then suggests a 30-day beard care plan.",
+   "publisher": {"@type": "Organization", "@id": "https://scruffrelief.com/#org", "name": "Scruff Relief", "url": "https://scruffrelief.com/"}
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Scruff Relief", "item": "https://scruffrelief.com/"},
+    {"@type": "ListItem", "position": 2, "name": "Beard Check", "item": "https://scruffrelief.com/beard-check/"}
+   ]
+  }
+ ]
+}
+</script>
+<style>
+.tool{border-top:2px solid var(--ink);margin-top:8px;padding-top:28px}
+.progress{height:4px;background:var(--line);margin-bottom:24px}
+.progress span{display:block;height:100%;background:var(--gold);width:0;transition:width .25s}
+.qnum{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#666}
+.qtext{font-family:Jost,sans-serif;font-weight:600;font-size:clamp(22px,4.6vw,30px);line-height:1.15;text-transform:uppercase;margin:10px 0 6px}
+.qhint{font-size:15px;color:var(--muted);margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;min-height:56px;padding:14px 18px;border:1.5px solid var(--line);background:#fff;font:inherit;font-size:17px;text-align:left;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:var(--soft)}
+.opt .box{flex:0 0 18px;height:18px;border:1.5px solid var(--ink)}
+.opt[aria-pressed="true"] .box{background:var(--ink);box-shadow:inset 0 0 0 3px var(--soft)}
+.tool-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
+.linkbtn{background:none;border:0;font:inherit;font-family:Jost,sans-serif;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#666;cursor:pointer;min-height:44px;padding:0}
+.btn[disabled]{opacity:.35;cursor:default}
+textarea{width:100%;min-height:150px;padding:14px;border:1.5px solid var(--line);font:inherit;font-size:16px;line-height:1.5;resize:vertical}
+textarea:focus{outline:none;border-color:var(--ink)}
+.result-card{background:var(--ink);color:#fff;padding:28px;display:flex;flex-direction:column;gap:12px}
+.result-card .eyebrow{color:var(--gold)}
+.result-card h2{font-weight:600;font-size:clamp(24px,5vw,34px);line-height:1.1;letter-spacing:.02em}
+.result-card p{font-size:17px;line-height:1.65;color:#e9e9e9}
+.alert{border:2px solid var(--gold-dark);background:#FBF6EF;padding:20px;font-size:16px;line-height:1.6}
+.alert strong{font-family:Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;font-size:13px;display:block;margin-bottom:6px;color:var(--gold-dark)}
+.scan{display:flex;flex-direction:column;gap:8px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:6px 10px;border:1.5px solid var(--line)}
+.chip.bad{border-color:#B4472E;color:#8B2F1C;background:#FCF1EE}
+.chip.warn{border-color:var(--gold);color:var(--gold-dark);background:#FBF6EF}
+.chip.ok{border-color:#5E8C61;color:#2F5A33;background:#F1F7F1}
+.plan-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0;border-top:2px solid var(--ink)}
+.plan-list li{display:grid;grid-template-columns:90px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.6}
+.plan-list b{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.result-section{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.result-section h3{font-family:Jost,sans-serif;font-weight:600;font-size:16px;letter-spacing:.1em}
+.result-section p,.result-section li{font-size:16px;line-height:1.7;color:#2b2b2b}
+.result-section ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.cta .buy{flex:0 0 auto;display:flex;flex-direction:row;flex-wrap:wrap;gap:10px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="drop"><path d="M50 4C50 4 12 52 12 84a38 38 0 0 0 76 0C88 52 50 4 50 4Z"/></clipPath>
+<symbol id="mark" viewBox="0 0 100 128"><g clip-path="url(#drop)" fill="currentColor"><rect x="0" y="0" width="100" height="78"/><rect x="0" y="84" width="100" height="8"/><rect x="0" y="98" width="100" height="8"/><rect x="0" y="112" width="100" height="16"/></g></symbol>
+</defs></svg>
+<div class="bar">Beard oil without the acne, dandruff or itch · Now available</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Scruff Relief home"><svg width="20" height="26" aria-hidden="true"><use href="#mark"/></svg>SCRUFF RELIEF</a>
+    <nav class="links" aria-label="Main"><a href="/#shop">Shop</a><a href="/beard-check/">Beard check</a><a href="/learn/">Guides</a><a href="/beard-oil-ingredients-to-avoid/">Oils to avoid</a><a href="/#faq">FAQ</a></nav>
+    <a class="btn btn-dark" href="/#shop" style="min-height:44px;padding:0 18px;font-size:12px">Order</a>
+  </div>
+  <nav class="mobile-links" aria-label="Sections"><a href="/#shop">Shop</a><a href="/beard-check/">Beard check</a><a href="/learn/">Guides</a><a href="/beard-oil-ingredients-to-avoid/">Oils to avoid</a><a href="/#faq">FAQ</a></nav>
+</header>
+<main>
+<div class="narrow">
+  <div class="crumbs"><a href="/">Home</a> / Beard check</div>
+  <div class="article-head">
+    <div class="eyebrow">Free · 60 seconds</div>
+    <h1>Is your beard oil the problem?</h1>
+    <p style="font-size:18px;line-height:1.6;color:var(--muted)">Answer seven quick questions and paste your current oil's ingredients. You'll see what's most likely behind your itch, flakes or breakouts, which ingredients to watch, and a 30-day plan.</p>
+  </div>
+
+  <section class="tool" id="tool" aria-live="polite">
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    <div id="stage"></div>
+    <div class="tool-nav" id="nav">
+      <button class="linkbtn" id="back" type="button">&larr; Back</button>
+      <button class="btn btn-dark" id="next" type="button" disabled>Next</button>
+    </div>
+  </section>
+
+  <section id="result" class="hidden"></section>
+
+  <p class="note">This check is general information for choosing beard care products. It is not a diagnosis or medical advice. If you have a diagnosed skin condition, or symptoms that last more than two weeks after changing products, see a dermatologist. Nothing you enter here is sent or stored anywhere; it all runs in your browser.</p>
+</div>
+</main>
+
+<footer class="wrap">
+  <div class="foot-top">
+    <a class="logo" href="/"><svg width="18" height="23" aria-hidden="true"><use href="#mark"/></svg>SCRUFF RELIEF</a>
+    <div class="foot-links"><a href="/#shop">Shop</a><a href="/beard-check/">Beard check</a><a href="/learn/">Guides</a><a href="/#faq">FAQ</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="mailto:support@scruffrelief.com">Contact</a></div>
+  </div>
+  <p style="line-height:1.6;max-width:860px">Scruff Relief is a cosmetic product. It is not intended to diagnose, treat, cure or prevent any disease. If you have a diagnosed skin condition, talk to your dermatologist before use. Patch test any new product. Questions, or a reaction to report? Email <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a>.</p>
+  <div>© 2026 Scruff Relief · scruffrelief.com</div>
+</footer>
+
+<script>
+(function(){
+var BUY1='https://buy.stripe.com/aFacN5cVZdto6Oxe9qdUY00';
+var BUY2='https://buy.stripe.com/8x25kD9JN60Wa0J4yQdUY01';
+
+var Q=[
+ {id:'main',q:'What bothers you most about your beard?',opts:[
+   ['itch','Itch'],['flakes','Flakes or beard dandruff'],['bumps','Bumps or breakouts under the beard'],
+   ['scale','Redness with greasy, yellowish flakes'],['none','Nothing yet, I just want an oil that won’t cause problems']]},
+ {id:'age',q:'How long has your beard been growing?',opts:[
+   ['new','Less than 4 weeks'],['mid','1 to 6 months'],['long','More than 6 months']]},
+ {id:'product',q:'What do you put on your beard now?',opts:[
+   ['scented','A scented beard oil'],['plain','An unscented oil (argan, jojoba, coconut or similar)'],
+   ['balm','A balm or butter'],['nothing','Nothing'],['unsure','Not sure what’s in it']]},
+ {id:'react',q:'What happens after you apply it?',opts:[
+   ['worse','It gets worse within a day or two'],['brief','It feels better for a bit, then the problem comes back'],
+   ['same','No real change'],['na','I don’t use anything']]},
+ {id:'where',q:'Where is it worst?',opts:[
+   ['cheeks','Skin under the cheeks and jaw'],['chin','Chin and mustache'],['neck','Along the neckline'],
+   ['all','All over'],['na','No problem area']]},
+ {id:'wash',q:'How do you wash your beard?',opts:[
+   ['shampoo','Daily, with regular shampoo'],['beardwash','A few times a week, with a gentle beard wash'],
+   ['water','Mostly just water'],['rarely','Rarely']]},
+ {id:'flags',q:'Do you have any of these?',hint:'Choose all that apply.',multi:true,opts:[
+   ['spread','Redness that is spreading'],['pain','Painful or pus-filled bumps'],['loss','Patches of hair loss'],
+   ['beyond','The same rash on the scalp, eyebrows or sides of the nose'],['nonef','None of these']]},
+ {id:'ingredients',q:'Paste your current oil’s ingredients',hint:'Optional. Copy the list from the bottle or the product page. We’ll flag anything that commonly causes trouble.',text:true}
+];
+
+var A={};var step=0;
+var stage=document.getElementById('stage'),next=document.getElementById('next'),back=document.getElementById('back'),bar=document.getElementById('bar');
+
+function render(){
+  var s=Q[step];bar.style.width=(step/Q.length*100)+'%';
+  back.style.visibility=step?'visible':'hidden';
+  var h='<div class="qnum">Question '+(step+1)+' of '+Q.length+'</div><div class="qtext">'+s.q+'</div>';
+  if(s.hint)h+='<div class="qhint">'+s.hint+'</div>';else h+='<div class="qhint"></div>';
+  if(s.text){
+    h+='<textarea id="ing" placeholder="e.g. Argania Spinosa Kernel Oil, Simmondsia Chinensis (Jojoba) Seed Oil, Fragrance, Tocopherol">'+(A.ingredients||'')+'</textarea>';
+    stage.innerHTML=h;next.disabled=false;next.textContent='See my results';
+    document.getElementById('ing').addEventListener('input',function(e){A.ingredients=e.target.value});
+    return;
+  }
+  h+='<div class="opts">';
+  s.opts.forEach(function(o){
+    var on=s.multi?((A[s.id]||[]).indexOf(o[0])>-1):A[s.id]===o[0];
+    h+='<button type="button" class="opt" data-v="'+o[0]+'" aria-pressed="'+on+'"><span class="box"></span>'+o[1]+'</button>';
+  });
+  stage.innerHTML=h+'</div>';
+  next.textContent='Next';
+  next.disabled=s.multi?!(A[s.id]&&A[s.id].length):!A[s.id];
+  stage.querySelectorAll('.opt').forEach(function(b){b.addEventListener('click',function(){
+    var v=b.getAttribute('data-v');
+    if(s.multi){
+      var cur=A[s.id]||[];
+      if(v==='nonef')cur=['nonef'];
+      else{cur=cur.filter(function(x){return x!=='nonef'});var i=cur.indexOf(v);if(i>-1)cur.splice(i,1);else cur.push(v);}
+      A[s.id]=cur;render();
+    }else{A[s.id]=v;render();setTimeout(go,180);}
+  })});
+}
+function go(){if(step<Q.length-1){step++;render();}else finish();}
+next.addEventListener('click',go);
+back.addEventListener('click',function(){if(step>0){step--;render();}});
+
+/* ---------- Ingredient scan rules ---------- */
+var YEAST=[['argan','Argan oil'],['argania','Argan oil'],['jojoba','Jojoba oil'],['simmondsia','Jojoba oil'],['olive','Olive oil'],['olea europaea','Olive oil'],
+ ['coconut','Coconut oil'],['cocos nucifera','Coconut oil'],['sunflower','Sunflower oil'],['helianthus','Sunflower oil'],['grapeseed','Grapeseed oil'],['grape seed','Grapeseed oil'],['vitis vinifera','Grapeseed oil'],
+ ['almond','Sweet almond oil'],['prunus amygdalus','Sweet almond oil'],['castor','Castor oil'],['ricinus','Castor oil'],['avocado','Avocado oil'],['persea','Avocado oil'],
+ ['hemp','Hemp seed oil'],['cannabis sativa','Hemp seed oil'],['safflower','Safflower oil'],['carthamus','Safflower oil'],['marula','Marula oil'],['sclerocarya','Marula oil'],
+ ['rosehip','Rosehip oil'],['rosa canina','Rosehip oil'],['rosa rubiginosa','Rosehip oil'],['apricot','Apricot kernel oil'],['prunus armeniaca','Apricot kernel oil'],
+ ['pumpkin','Pumpkin seed oil'],['black seed','Black seed oil'],['nigella','Black seed oil'],['tamanu','Tamanu oil'],['calophyllum','Tamanu oil'],['baobab','Baobab oil'],['adansonia','Baobab oil'],
+ ['sesame','Sesame oil'],['macadamia','Macadamia oil'],['camellia','Camellia oil'],['evening primrose','Evening primrose oil'],['oenothera','Evening primrose oil'],
+ ['meadowfoam','Meadowfoam oil'],['limnanthes','Meadowfoam oil'],['moringa','Moringa oil'],['kukui','Kukui nut oil'],['aleurites','Kukui nut oil'],['hazelnut','Hazelnut oil'],['corylus','Hazelnut oil'],
+ ['abyssinian','Abyssinian oil'],['crambe','Abyssinian oil'],['murumuru','Murumuru butter'],['astrocaryum','Murumuru butter'],['beeswax','Beeswax'],['cera alba','Beeswax'],
+ ['oleic acid','Oleic acid'],['lauric acid','Lauric acid'],['stearic acid','Stearic acid'],['palmitic acid','Palmitic acid'],['myristic acid','Myristic acid'],
+ ['polysorbate','Polysorbate'],['isopropyl myristate','Isopropyl myristate'],['isopropyl palmitate','Isopropyl palmitate'],['glyceryl stearate','Glyceryl stearate'],['ethylhexyl palmitate','Ethylhexyl palmitate']];
+var CLOG=[['shea','Shea butter'],['butyrospermum','Shea butter'],['cocoa butter','Cocoa butter'],['theobroma','Cocoa butter'],['mango','Mango seed butter'],['mangifera','Mango seed butter'],
+ ['coconut','Coconut oil'],['cocos nucifera','Coconut oil'],['isopropyl myristate','Isopropyl myristate'],['isopropyl palmitate','Isopropyl palmitate'],['lanolin','Lanolin']];
+var FRAG=[['fragrance','Fragrance'],['parfum','Fragrance (parfum)'],['essential oil','Essential oil'],['aroma','Fragrance (aroma)'],['sandalwood','Sandalwood oil'],['santalum','Sandalwood oil'],['cedarwood','Cedarwood oil'],['cedrus','Cedarwood oil'],
+ ['bergamot','Bergamot oil'],['peppermint','Peppermint oil'],['mentha','Mint oil'],['eucalyptus','Eucalyptus oil'],['lavender','Lavender oil'],['lavandula','Lavender oil'],['tea tree','Tea tree oil'],['melaleuca','Tea tree oil'],
+ ['orange','Orange oil'],['citrus','Citrus oil'],['lemon','Lemon oil'],['rosemary','Rosemary oil'],['rosmarinus','Rosemary oil'],['ylang','Ylang-ylang oil'],['cananga','Ylang-ylang oil'],['patchouli','Patchouli oil'],['pogostemon','Patchouli oil'],
+ ['vetiver','Vetiver oil'],['clove','Clove oil'],['eugenia','Clove oil'],['cinnamon','Cinnamon oil'],['cinnamomum','Cinnamon oil'],['frankincense','Frankincense oil'],['boswellia','Frankincense oil'],['pine','Pine oil'],['pinus','Pine oil'],
+ ['linalool','Linalool'],['limonene','Limonene'],['geraniol','Geraniol'],['citral','Citral'],['eugenol','Eugenol'],['coumarin','Coumarin'],['citronellol','Citronellol'],['benzyl','Benzyl compounds']];
+var SAFE=[['squalane','Squalane'],['caprylic','Caprylic/capric triglyceride'],['mineral oil','Mineral oil'],['paraffinum','Mineral oil'],['tocopherol','Vitamin E'],['tocopheryl','Vitamin E']];
+
+function scan(txt){
+  var out={yeast:{},clog:{},frag:{},safe:{},unknown:[]};
+  if(!txt||!txt.trim())return null;
+  txt.split(/[,\n;•]+/).map(function(s){return s.trim()}).filter(Boolean).forEach(function(raw){
+    var t=raw.toLowerCase(),hit=false;
+    if(/squalane/.test(t)){out.safe['Squalane']=1;return;}
+    SAFE.forEach(function(r){if(t.indexOf(r[0])>-1){out.safe[r[1]]=1;hit=true}});
+    YEAST.forEach(function(r){if(t.indexOf(r[0])>-1){out.yeast[r[1]]=1;hit=true}});
+    CLOG.forEach(function(r){if(t.indexOf(r[0])>-1){out.clog[r[1]]=1;hit=true}});
+    FRAG.forEach(function(r){if(t.indexOf(r[0])>-1){out.frag[r[1]]=1;hit=true}});
+    if(!hit&&raw.length<80)out.unknown.push(raw);
+  });
+  return out;
+}
+
+/* ---------- Decision rules ---------- */
+function score(){
+  var s={yeast:0,frag:0,clog:0,growth:0,wash:0};
+  if(A.main==='flakes')s.yeast+=3;
+  if(A.main==='scale')s.yeast+=4;
+  if(A.main==='itch'){s.frag+=2;s.yeast+=1;s.growth+=1}
+  if(A.main==='bumps')s.clog+=3;
+  if(A.age==='new'){s.growth+=(A.main==='itch'?4:1)}
+  if(A.product==='scented'){s.frag+=2;s.yeast+=1}
+  if(A.product==='plain')s.yeast+=2;
+  if(A.product==='balm'){s.clog+=2;s.yeast+=1}
+  if(A.product==='unsure')s.yeast+=1;
+  if(A.react==='worse')s.frag+=2;
+  if(A.react==='brief')s.yeast+=2;
+  if(A.where==='chin'||A.where==='all')s.yeast+=1;
+  if(A.where==='cheeks')s.clog+=1;
+  if(A.wash==='shampoo')s.wash+=2;
+  if(A.wash==='rarely'||A.wash==='water'){s.yeast+=1;s.clog+=1}
+  var sc=scan(A.ingredients);
+  if(sc){
+    var y=Object.keys(sc.yeast).length,f=Object.keys(sc.frag).length,c=Object.keys(sc.clog).length;
+    if(y)s.yeast+=Math.min(3,y);
+    if(f)s.frag+=Math.min(3,f+1);
+    if(c&&A.main==='bumps')s.clog+=2;
+  }
+  return {s:s,sc:sc};
+}
+
+var PROFILES={
+ yeast:{title:'Your oil is likely feeding the flakes',
+   body:'Your answers point to the pattern linked to Malassezia, the yeast that lives on everyone’s face. It feeds on fatty acids 11 to 24 carbons long, which is what most beard oils are made of (argan, jojoba, coconut, olive). Oiling a flake-prone beard with those can keep the cycle going: brief relief, then the flakes and itch come back.',
+   plan:[['Week 1','Stop your current oil. Wash the beard 3 to 4 times a week with a gentle beard wash, rinse well, and pat dry.'],
+         ['Week 2','Start a Malassezia-safe oil (squalane or caprylic/capric triglyceride based). Use 2 to 3 drops, worked into the skin under the beard, not just the hair.'],
+         ['Week 3','Keep the routine steady. Brush or comb daily to lift loose flakes before they build up.'],
+         ['Week 4','Compare against week 1. If greasy yellow scale or redness hasn’t eased, see a dermatologist; seborrheic dermatitis often needs a medicated wash.']]},
+ frag:{title:'Fragrance is the likely irritant',
+   body:'Your answers point to irritation from scent. Fragrance and essential oils (sandalwood, cedarwood, tea tree, peppermint, citrus) are among the most common causes of contact itch, and beard oils pack them right against the skin. “Natural” scents count too.',
+   plan:[['Week 1','Stop every scented product that touches the beard, including the oil, balm and wash.'],
+         ['Week 2','Switch to a truly fragrance-free oil with a short ingredient list so you can tell what you react to. Patch test on the jaw for 48 hours first.'],
+         ['Week 3','Reintroduce a scented product only if you want to test it, one at a time, a week apart.'],
+         ['Week 4','If itch persists with nothing scented on your skin, look at the base oil next, or see a dermatologist.']]},
+ clog:{title:'Your products are likely clogging pores',
+   body:'Your answers point to breakouts from heavy oils and butters. Coconut oil, cocoa butter, shea and some esters can block pores under a beard, where sweat and dead skin are already trapped. Some of these also feed Malassezia, which causes itchy, uniform “fungal acne” bumps that regular acne care doesn’t clear.',
+   plan:[['Week 1','Drop balms and butters. Wash the beard and the skin under it daily with a gentle wash and dry thoroughly.'],
+         ['Week 2','Use a light, non-comedogenic oil such as squalane, 2 to 3 drops only. Less oil is better on breakout-prone skin.'],
+         ['Week 3','Change pillowcases twice a week and keep hands off the bumps.'],
+         ['Week 4','If bumps along the neckline persist, check your shave line for ingrown hairs. Painful or pus-filled bumps need a dermatologist.']]},
+ growth:{title:'This is mostly new-growth itch',
+   body:'Short beard hairs have sharp, freshly cut tips that poke the skin as they grow. That itch usually fades within the first few weeks. The right move now is to soften the hair and keep the skin underneath from drying out, without adding anything that sets up flakes later.',
+   plan:[['Week 1','Don’t shave it off. Wash the beard with a gentle wash, not regular shampoo, and pat dry.'],
+         ['Week 2','Use 2 to 3 drops of a light, fragrance-free oil daily on the skin under the hair.'],
+         ['Week 3','Start brushing daily with a soft boar-bristle brush to train the hair and lift dead skin.'],
+         ['Week 4','By now the itch should be fading. If it’s turned into flakes or redness, take this check again.']]},
+ wash:{title:'Your wash routine may be drying you out',
+   body:'Regular shampoo strips oil from the skin under a beard, which can leave it tight, itchy and flaky. The skin then overcompensates. Cutting back on harsh washing and replacing what you remove with the right oil usually settles it.',
+   plan:[['Week 1','Swap shampoo for a gentle beard wash and use it 3 to 4 times a week. Rinse with water on the other days.'],
+         ['Week 2','After washing, apply 2 to 3 drops of a light, fragrance-free oil to damp skin.'],
+         ['Week 3','Brush daily to spread natural oils and lift flakes.'],
+         ['Week 4','If flakes remain, the issue may be yeast rather than dryness; retake the check and paste your oil’s ingredients.']]},
+ none:{title:'You’re starting clean, so keep it that way',
+   body:'No problems yet is the best time to pick an oil that won’t create them. Most beard oils are built on plant oils that feed the yeast behind beard dandruff, plus fragrance that can irritate. A fragrance-free, Malassezia-safe oil keeps the beard soft without setting up those issues.',
+   plan:[['Week 1','Pick a fragrance-free oil with a short ingredient list. Patch test for 48 hours.'],
+         ['Week 2','Use 2 to 3 drops after a shower, worked into the skin, then brush through.'],
+         ['Week 3','Wash 3 to 4 times a week with a gentle beard wash, not shampoo.'],
+         ['Week 4','Keep it up. Retake this check if anything changes.']]}
+};
+
+function chips(obj,cls){return Object.keys(obj).map(function(k){return '<span class="chip '+cls+'">'+k+'</span>'}).join('')}
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+function finish(){
+  bar.style.width='100%';
+  var r=score(),s=r.s,sc=r.sc,key;
+  if(A.main==='none'&&!(sc&&(Object.keys(sc.yeast).length||Object.keys(sc.frag).length)))key='none';
+  else{key='yeast';['frag','clog','growth','wash'].forEach(function(k){if(s[k]>s[key])key=k});}
+  var p=PROFILES[key];
+  var flags=(A.flags||[]).filter(function(f){return f!=='nonef'});
+  var h='';
+  if(flags.length){
+    h+='<div class="alert"><strong>See a dermatologist</strong>Spreading redness, painful or pus-filled bumps, patches of hair loss, or the same rash on your scalp, brows or nose can be signs of a skin condition that needs medical treatment. No beard oil will fix that. The tips below can still help you avoid making it worse, but get it looked at first.</div><div style="height:20px"></div>';
+  }
+  h+='<div class="result-card"><div class="eyebrow">Your result</div><h2>'+p.title+'</h2><p>'+p.body+'</p></div>';
+  if(sc){
+    var y=Object.keys(sc.yeast).length,f=Object.keys(sc.frag).length,c=Object.keys(sc.clog).length,ok=Object.keys(sc.safe).length;
+    h+='<div class="result-section"><h3>Your ingredient scan</h3><div class="scan">';
+    if(y)h+='<p><b>Feeds Malassezia yeast</b> (linked to beard dandruff and itch)</p><div class="chip-row">'+chips(sc.yeast,'bad')+'</div>';
+    if(f)h+='<p><b>Fragrance and common contact allergens</b></p><div class="chip-row">'+chips(sc.frag,'warn')+'</div>';
+    if(c)h+='<p><b>Can clog pores</b></p><div class="chip-row">'+chips(sc.clog,'warn')+'</div>';
+    if(ok)h+='<p><b>Generally fine for flake-prone skin</b></p><div class="chip-row">'+chips(sc.safe,'ok')+'</div>';
+    if(!y&&!f&&!c)h+='<p>Nothing on our watch list turned up. If you still have symptoms, the cause may be your wash routine, how much oil you use, or something a dermatologist should look at.</p>';
+    if(sc.unknown.length)h+='<p style="font-size:14px;color:#666">Not on our list: '+sc.unknown.map(esc).join(', ')+'</p>';
+    h+='</div></div>';
+  }
+  h+='<div class="result-section"><h3>Your 30-day plan</h3><ul class="plan-list">';
+  p.plan.forEach(function(x){h+='<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>'});
+  h+='</ul></div>';
+  h+='<div class="cta"><img src="/images/bottle.jpg" alt="Scruff Relief beard oil bottle" loading="lazy"><div><h2>Built for exactly this</h2><p>Scruff Relief is unscented and built on ultra-refined, micropore-filtered squalane, with every component kept outside the range Malassezia feeds on. No fragrance, no essential oils, no butters. $28.99, with a 100% hassle-free money-back guarantee.</p><div class="buy"><a class="btn btn-dark" href="'+BUY1+'">Order 1 bottle</a><a class="btn" style="border:1.5px solid var(--ink);color:var(--ink)" href="'+BUY2+'">2+ ship free</a></div></div></div>';
+  h+='<div class="result-section"><h3>Read more</h3><div class="related"><a href="/beard-oil-itch/">Why your beard still itches with beard oil<span>Six causes and fixes</span></a><a href="/beard-oil-ingredients-to-avoid/">Beard oil ingredients to avoid<span>12 oils and butters to look for</span></a></div><p style="margin-top:12px"><button class="linkbtn" id="retake" type="button">&larr; Retake the check</button></p></div>';
+  document.getElementById('tool').classList.add('hidden');
+  var res=document.getElementById('result');res.innerHTML=h;res.classList.remove('hidden');
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+  document.getElementById('retake').addEventListener('click',function(){A={};step=0;res.classList.add('hidden');document.getElementById('tool').classList.remove('hidden');render();});
+}
+render();
+})();
+</script>
+</body>
+</html>
