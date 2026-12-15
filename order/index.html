@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track your order | Scruff Relief</title>
+<meta name="robots" content="noindex">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/learn.css">
+<style>.steps3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line,#E6E6E6);border:1px solid var(--line,#E6E6E6);margin:8px 0}
+.steps3>div{background:#fff;padding:22px;display:flex;flex-direction:column;gap:8px}
+.steps3 b{font-family:Jost,sans-serif;font-size:12px;letter-spacing:.2em;color:#8A5A24}
+.steps3 h3{margin:0}
+.steps3 p{margin:0;font-size:15px;line-height:1.6;color:#444}
+.btnrow{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.btn-outline-dark{background:transparent;color:#111;border:1.5px solid #111}
+
+.rv{display:flex;flex-direction:column;gap:22px;padding:32px 0 8px}
+.rv label{font-family:Jost,sans-serif;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#111;display:block;margin-bottom:8px}
+.rv input[type=text]{width:100%;min-height:52px;padding:0 14px;border:1.5px solid #E6E6E6;font:inherit;font-size:16px;box-sizing:border-box}
+.rv textarea{width:100%;min-height:160px;padding:14px;border:1.5px solid #E6E6E6;font:inherit;font-size:16px;line-height:1.5;resize:vertical;box-sizing:border-box}
+.rv input[type=text]:focus,.rv textarea:focus{outline:none;border-color:#111}
+.stars{display:flex;gap:6px}
+.stars button{background:none;border:0;padding:0 2px;font-size:40px;line-height:1;color:#E6E6E6;cursor:pointer}
+.stars button.on{color:#D9A86C}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.5;color:#444}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:#111}
+.note{font-size:14px;line-height:1.6;color:#666}
+.err{color:#9b2c1f;font-size:15px;display:none}
+.code{font-family:Jost,sans-serif;font-size:30px;font-weight:600;letter-spacing:.14em;padding:20px;border:1.5px dashed #D9A86C;text-align:center;color:#fff;margin:6px 0}
+#done{display:none}
+</style>
+<style>.trk{display:none;padding:28px 0 8px}.steps{list-style:none;margin:18px 0 26px;padding:0;border-left:2px solid #E6E6E6}
+.steps li{position:relative;padding:0 0 20px 22px;color:#888}.steps li:before{content:"";position:absolute;left:-7px;top:4px;width:12px;height:12px;border-radius:50%;background:#E6E6E6}
+.steps li.on{color:#111}.steps li.on:before{background:#D9A86C}.steps b{display:block;font-family:Jost,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.tn{font-family:Jost,sans-serif;font-size:20px;letter-spacing:.08em;padding:14px 16px;border:1.5px dashed #D9A86C;display:inline-block;margin:6px 0 14px;word-break:break-all}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px;margin:10px 0 22px}.kv span:nth-child(odd){color:#666}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="drop"><path d="M50 4C50 4 12 52 12 84a38 38 0 0 0 76 0C88 52 50 4 50 4Z"/></clipPath>
+<symbol id="mark" viewBox="0 0 100 128"><g clip-path="url(#drop)" fill="currentColor"><rect x="0" y="0" width="100" height="78"/><rect x="0" y="84" width="100" height="8"/><rect x="0" y="98" width="100" height="8"/><rect x="0" y="112" width="100" height="16"/></g></symbol>
+</defs></svg>
+<div class="bar">Beard oil without the acne, dandruff or itch · Now available</div>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="Scruff Relief home"><svg width="20" height="26" aria-hidden="true"><use href="#mark"/></svg>SCRUFF RELIEF</a>
+    <nav class="links" aria-label="Main"><a href="/#shop">Shop</a><a href="/beard-check/">Beard check</a><a href="/learn/">Guides</a><a href="/beard-oil-ingredients-to-avoid/">Oils to avoid</a><a href="/#faq">FAQ</a></nav>
+    <a class="btn btn-dark" href="/#shop" style="min-height:44px;padding:0 18px;font-size:12px">Order</a>
+  </div>
+  <nav class="mobile-links" aria-label="Sections"><a href="/#shop">Shop</a><a href="/beard-check/">Beard check</a><a href="/learn/">Guides</a><a href="/beard-oil-ingredients-to-avoid/">Oils to avoid</a><a href="/#faq">FAQ</a></nav>
+</header>
+<main>
+<article class="narrow">
+  <div class="article-head"><div class="eyebrow">Order status</div><h1>Track your order</h1></div>
+  <div class="answer" id="intro"><div class="eyebrow">Find your order</div><p>Enter your order number (it starts with SR- and is in your order confirmation email) and the email you ordered with.</p></div>
+  <form class="rv" id="f" novalidate>
+    <div><label for="order">Order number</label><input type="text" id="order" maxlength="20" placeholder="SR-XXXXXXXX" autocomplete="off"></div>
+    <div><label for="email">Email</label><input type="text" id="email" maxlength="120" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="err" id="err"></div>
+    <button class="btn btn-dark" type="submit" id="go" style="align-self:flex-start">Find my order</button>
+  </form>
+  <section class="trk" id="out">
+    <h2 id="hi" style="margin:0 0 4px"></h2>
+    <div class="kv" id="kv"></div>
+    <ol class="steps" id="steps"></ol>
+    <div id="trackbox"></div>
+    <p class="note" style="margin-top:22px">Questions about your order? Email <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a> with your order number.</p>
+    <p><a href="#" id="again">Look up another order</a></p>
+  </section>
+</article>
+<script>
+(function(){
+  var ENDPOINT='https://hook.us2.make.com/tvry15htqs0totoohy0vrxpdmsfac541';
+  var $=function(i){return document.getElementById(i)}, q=new URLSearchParams(location.search);
+  if(q.get('o')) $('order').value=q.get('o'); if(q.get('e')) $('email').value=q.get('e');
+  function esc(t){var d=document.createElement('div');d.textContent=t==null?'':String(t);return d.innerHTML}
+  function fmt(d){ if(!d) return ''; var p=d.split('-'); if(p.length!==3) return d; return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}) }
+  function show(o){
+    $('f').style.display='none'; $('intro').style.display='none'; $('out').style.display='block';
+    $('hi').textContent='Hi '+(o.firstName||'there')+', here\u2019s your order';
+    $('kv').innerHTML='<span>Order</span><span>'+esc(o.orderId)+'</span><span>Placed</span><span>'+esc(fmt(o.orderDate))+'</span><span>Items</span><span>'+esc(o.qty)+' \u00d7 Scruff Relief Beard Oil</span>'+(o.total?'<span>Total</span><span>$'+esc(Number(o.total).toFixed(2))+'</span>':'');
+    var shipped=!!o.tracking;
+    $('steps').innerHTML='<li class="on"><b>Order placed</b>'+esc(fmt(o.orderDate))+'</li>'
+      +'<li class="'+(shipped?'on':'')+'"><b>Shipped</b>'+(shipped?'USPS Priority Mail'+(o.shippedAt?' \u00b7 '+esc(fmt(o.shippedAt)):''):'We\u2019re packing it. Orders usually ship within 1 to 2 business days.')+'</li>'
+      +'<li><b>Delivered</b>'+(shipped?'Most orders arrive 1 to 3 business days after shipping. USPS shows the latest status.':'')+'</li>';
+    if(shipped){ var t=String(o.tracking).replace(/\s+/g,'');
+      $('trackbox').innerHTML='<label style="display:block;font-family:Jost,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:4px">USPS tracking number</label><div class="tn">'+esc(t)+'</div><br><a class="btn btn-dark" target="_blank" rel="noopener" href="https://tools.usps.com/go/TrackConfirmAction?tLabels='+encodeURIComponent(t)+'">Track on USPS.com</a>';
+    } else $('trackbox').innerHTML='';
+    scrollTo(0,0);
+  }
+  $('again').onclick=function(e){e.preventDefault();$('out').style.display='none';$('f').style.display='flex';$('intro').style.display='block'};
+  $('f').addEventListener('submit',function(e){
+    e.preventDefault(); var err=$('err'); err.style.display='none';
+    var o=$('order').value.trim().toUpperCase(), m=$('email').value.trim();
+    if(!/^SR-[A-Z0-9]{8}$/.test(o)||m.indexOf('@')<1){ err.textContent='Enter your order number (SR- plus 8 characters) and the email you ordered with.'; err.style.display='block'; return }
+    var go=$('go'); go.disabled=true; go.textContent='Looking it up...';
+    fetch(ENDPOINT,{method:'POST',body:new URLSearchParams({order:o,email:m})}).then(function(r){return r.text()}).then(function(t){
+      go.disabled=false; go.textContent='Find my order'; var d=null; try{d=JSON.parse(t)}catch(x){}
+      if(d&&d.found) show(d); else { err.innerHTML='We couldn\u2019t find an order with that number and email. Check both, or email <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a>.'; err.style.display='block' }
+    }).catch(function(){ go.disabled=false; go.textContent='Find my order'; err.textContent='Something went wrong. Please try again in a minute.'; err.style.display='block' });
+  });
+  if($('order').value&&$('email').value) $('f').dispatchEvent(new Event('submit',{cancelable:true}));
+})();
+</script>
+</main>
+
+<footer class="wrap">
+  <div class="foot-top">
+    <a class="logo" href="/"><svg width="18" height="23" aria-hidden="true"><use href="#mark"/></svg>SCRUFF RELIEF</a>
+    <div class="foot-links"><a href="/#shop">Shop</a><a href="/beard-check/">Beard check</a><a href="/learn/">Guides</a><a href="/#faq">FAQ</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/order/">Track your order</a><a href="mailto:support@scruffrelief.com">Contact</a></div>
+  </div>
+  <p style="line-height:1.6;max-width:860px">Scruff Relief is a cosmetic product. It is not intended to diagnose, treat, cure or prevent any disease. If you have a diagnosed skin condition, talk to your dermatologist before use. Patch test any new product. Questions, or a reaction to report? Email <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a>.</p>
+  <div>© 2026 Scruff Relief · scruffrelief.com</div>
+</footer>
+</body>
+</html>
