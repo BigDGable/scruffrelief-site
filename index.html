@@ -73,6 +73,10 @@ header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid 
 /* benefits */
 .benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:24px;padding-bottom:24px}
 .benefit{display:flex;align-items:center;gap:12px;font-family:Jost,sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.proof{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5;color:var(--muted)}
+.proof li{padding-left:18px;position:relative}
+.proof li::before{content:'';position:absolute;left:0;top:.55em;width:8px;height:8px;background:var(--gold-dark);transform:rotate(45deg)}
+.proof strong{color:var(--ink)}
 .tick{width:38px;height:38px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 @media (max-width:820px){.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
@@ -218,7 +222,7 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
    "@type": "Product",
    "@id": "https://scruffrelief.com/#product",
    "name": "Scruff Relief Beard Oil",
-   "description": "Unscented squalane beard oil for dandruff-prone, itchy, acne-prone beards. Won't cause beard acne, dandruff or itch. Malassezia-safe: nothing in it feeds the skin yeast linked to beard flakes, itch and breakouts. Non-comedogenic squalane base, no added scent, coloring or dyes. 1 fl oz (30 mL) frosted black glass dropper bottle.",
+   "description": "Unscented squalane beard oil for dandruff-prone, itchy, acne-prone beards. Won't cause beard acne, dandruff or itch. Malassezia-safe: nothing in it feeds the skin yeast linked to beard flakes, itch and breakouts. Non-comedogenic squalane base, no added scent, coloring or dyes. Micropore filtered to remove fine particulate matter, never heated, and stored, filtered and shipped in glass. 1 fl oz (30 mL) frosted black glass dropper bottle.",
    "brand": {
     "@type": "Brand",
     "name": "Scruff Relief"
@@ -358,6 +362,14 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
     },
     {
      "@type": "Question",
+     "name": "How is Scruff Relief made?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We start with the highest-grade squalane we can source and store it in glass. Every batch is run through a micropore filter that removes the fine particulate matter found in many lower-grade oils, a common source of skin irritation. It's bottled and shipped in glass, so no plastic leaches into the oil, and we never heat it at any stage of our process."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Is it greasy?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -454,6 +466,7 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
       <h2>Scruff Relief Beard Oil</h2>
       <div class="price">$28.99</div>
       <p class="lead">A soft, conditioned beard without the breakouts, flakes and itch regular beard oils leave behind. The base is ultra-refined, micropore-filtered squalane, finished with our own proprietary formulation. Squalane is non-comedogenic, so it won't clog pores, and nothing in the bottle feeds skin yeast.</p>
+      <ul class="proof" aria-label="How every batch is handled"><li><strong>Glass only.</strong> Stored, filtered and shipped in glass.</li><li><strong>Micropore filtered.</strong> Removes the fine particles that can irritate sensitive skin.</li><li><strong>Never heated.</strong> Handled cold to protect the oil.</li></ul>
       <fieldset class="plans">
         <legend class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Choose quantity</legend>
         <div class="plan"><input type="radio" name="qty" id="qty-one" value="https://buy.stripe.com/aFacN5cVZdto6Oxe9qdUY00" checked><label for="qty-one"><strong>1 bottle</strong><span>$28.99 + $5.95 shipping</span></label></div>
@@ -549,8 +562,13 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
     </div>
     <div class="grid-3">
       <div class="card"><div class="num">01</div><h3>A squalane base</h3><p>Ultra-refined squalane: a fully saturated oil with a 30-carbon backbone, far outside the C11–C24 range yeast can use. Light, odorless, non-comedogenic and gentle on sensitive skin.</p></div>
-      <div class="card"><div class="num">02</div><h3>Micropore filtered</h3><p>Run through micropore filtration to remove impurities, leaving a clear, clean oil.</p></div>
+      <div class="card"><div class="num">02</div><h3>Micropore filtered</h3><p>Every batch runs through a micropore filter that removes the fine particulate matter left in many lower-grade oils, a common source of skin irritation.</p></div>
       <div class="card"><div class="num">03</div><h3>Our proprietary formula</h3><p>Developed by our founder through his own testing. Every component is screened to stay outside the C11–C24 range. The exact formula stays in-house.</p></div>
+    </div>
+    <div class="grid-3" style="margin-top:16px">
+      <div class="card"><div class="num">04</div><h3>Glass from start to finish</h3><p>We store, filter and ship every batch in glass. Plastic can leach compounds into oil over time, so we keep it out of the process.</p></div>
+      <div class="card"><div class="num">05</div><h3>Never heated</h3><p>Heat breaks down oil. We never apply heat at any stage of our filtering and bottling, so what reaches your beard is the oil at its best.</p></div>
+      <div class="card"><div class="num">06</div><h3>Filtered and bottled in-house</h3><p>Our founder filters and bottles every batch himself, in small runs, so nothing is rushed or handed off.</p></div>
     </div>
     <p style="margin-top:24px;font-size:15px;color:var(--muted)">No artificial scents. No coloring. No dyes. No fillers.</p>
   </div>
@@ -611,6 +629,7 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
       <details><summary>What does Malassezia-safe mean?</summary><p>Nothing in the product feeds Malassezia, the skin yeast linked to dandruff, seborrheic dermatitis and fungal acne.</p></details>
       <details><summary>Why not argan or jojoba? Every other brand uses them.</summary><p>That is exactly the problem. Argan is mostly oleic acid (C18) and jojoba is mostly eicosenoic acid (C20). Both sit inside the range Malassezia feeds on.</p></details>
       <details><summary>What's in it besides squalane?</summary><p>Squalane is the base. The rest is our own formulation, developed by our founder and screened so nothing in it feeds Malassezia. The full ingredient list is printed on every bottle.</p></details>
+      <details><summary>How is Scruff Relief made?</summary><p>We start with the highest-grade squalane we can source and store it in glass. Every batch is run through a micropore filter that removes the fine particulate matter found in many lower-grade oils, a common source of skin irritation. It's bottled and shipped in glass, so no plastic leaches into the oil, and we never heat it at any stage of our process.</p></details>
       <details><summary>Is it greasy?</summary><p>No. The squalane base is light and absorbs fast, with no film left on your skin or pillow.</p></details>
       <details><summary>What does it smell like?</summary><p>Nothing. There is no added scent.</p></details>
       <details><summary>Where can I buy it?</summary><p>Order directly from us in the <a href="#shop">shop</a> with secure card checkout. Shipping is $5.95, or free on orders of $50 or more, within the United States. Scruff Relief is coming to Amazon soon too. Questions? Email <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a>.</p></details>
