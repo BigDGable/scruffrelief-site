@@ -59,6 +59,7 @@
     <div><label for="headline">Headline</label><input type="text" id="headline" maxlength="80" placeholder="e.g. Finally, no more flakes"></div>
     <div><label for="body">Your review</label><textarea id="body" maxlength="2000" placeholder="How long have you used it? What changed? Anything you didn't like?"></textarea></div>
     <div><label for="name">Name to show</label><input type="text" id="name" maxlength="40" placeholder="First name and last initial, e.g. Marcus R."></div>
+    <div id="orderrow" style="display:none"><label for="orderno">Order number</label><input type="text" id="orderno" maxlength="40" autocapitalize="characters" placeholder="Starts with SR-, in your order email"><p class="note" style="margin:8px 0 0">We need this to send your 15% off code. Without it, your review opens as an email to us instead.</p></div>
     <label class="check" style="text-transform:none;letter-spacing:0;font-family:inherit;font-weight:400"><input type="checkbox" id="ok" checked> Scruff Relief may publish this review on scruffrelief.com with the name above.</label>
     <div class="err" id="err">Pick a star rating and write a few words before submitting.</div>
     <button class="btn btn-dark" type="submit" id="go" style="align-self:flex-start">Submit review</button>
@@ -66,7 +67,7 @@
   </form>
 
   <div id="done" class="prose">
-    <div class="answer"><div class="eyebrow">Thank you</div><p>Your review is in. Your personal 15% off code is on its way to the email you ordered with. It usually arrives within a few minutes. If you don't see it, check your spam folder or email <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a>.</p></div>
+    <div class="answer"><div class="eyebrow">Thank you</div><p id="donemsg">Your review is in. Your personal 15% off code is on its way to the email you ordered with. It usually arrives within a few minutes. If you don't see it, check your spam folder or email <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a>.</p></div>
     <div class="btnrow"><a class="btn btn-dark" href="/#shop">Shop now</a></div>
   </div>
 </article>
@@ -76,6 +77,7 @@
   var ENDPOINT = 'https://hook.us2.make.com/ag1xylgfm1l2nfk24cfdwg3g05br192f';
   var q = new URLSearchParams(location.search), rating = Math.min(5, Math.max(0, parseInt(q.get('r')||'0',10)||0));
   var order = (q.get('o')||'').slice(0,40);
+  if(!order) document.getElementById('orderrow').style.display='block';
   var s = document.getElementById('stars');
   function paint(){ [].forEach.call(s.children,function(b,i){ b.className = i<rating?'on':''; b.setAttribute('aria-checked', i+1===rating) }) }
   for (var i=1;i<=5;i++){ (function(n){ var b=document.createElement('button'); b.type='button'; b.textContent='\u2605'; b.setAttribute('role','radio'); b.setAttribute('aria-label', n+' star'+(n>1?'s':'')); b.onclick=function(){rating=n;paint()}; s.appendChild(b) })(i) }
@@ -85,6 +87,7 @@
     e.preventDefault();
     var body=document.getElementById('body').value.trim();
     if(!rating || body.length<10){ document.getElementById('err').style.display='block'; return }
+    if(!order) order=document.getElementById('orderno').value.trim().slice(0,40);
     function clean(v){ return String(v).replace(/["\\]/g,"'").replace(/[\r\n\t]+/g,' ').trim() }
     var data={rating:rating, headline:clean(document.getElementById('headline').value), review:clean(body), name:clean(document.getElementById('name').value), publish:document.getElementById('ok').checked?'yes':'no', order:clean(order).toUpperCase(), submitted:new Date().toISOString()};
     if(ENDPOINT && data.order){
@@ -93,6 +96,7 @@
     } else {
       var txt='Rating: '+rating+'/5\nOrder: '+order+'\nName: '+data.name+'\nOK to publish: '+data.publish+'\n\n'+data.headline+'\n\n'+body;
       location.href='mailto:support@scruffrelief.com?subject='+encodeURIComponent('Review: '+rating+'/5'+(order?' (order '+order+')':''))+'&body='+encodeURIComponent(txt);
+      document.getElementById('donemsg').innerHTML='Your review is ready in your email app. Press send there to finish. If nothing opened, email it to <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a>.';
       setTimeout(done,400);
     }
   });
