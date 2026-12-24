@@ -603,10 +603,11 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
   </div>
 </section>
 
-<!-- REVIEWS: real customer reviews only, as written, positive and negative.
-     To add the first one, replace .review-empty with <div class="grid-3">…</div>, one figure per review:
-     <figure class="review"><div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><h3>Headline</h3><blockquote>Review text</blockquote><figcaption>Name · Verified buyer · Month YYYY</figcaption></figure>
-     and keep a "Write a review" link to /review/ below the grid. -->
+<!-- REVIEWS: hidden until the first real review comes in.
+     To turn on: uncomment the section below, fill in one figure per review, and add
+     <a href="#reviews">Reviews</a> to the footer links before FAQ.
+     Real customer reviews only, as written, positive and negative.
+
 <section id="reviews" class="section soft">
   <div class="wrap">
     <div class="two-col">
@@ -616,14 +617,14 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
       </div>
       <p class="body-lg">Every review here comes from a real customer and is shown as written. We don't edit them or hide negative ones.</p>
     </div>
-    <div class="review-empty">
-      <h3>No reviews yet</h3>
-      <p class="lead">We only just started shipping. If you've used Scruff Relief, yours could be the first.</p>
-      <a class="btn btn-dark" href="/review/">Write a review</a>
+    <div class="grid-3">
+      <figure class="review"><div class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</div><h3>Headline</h3><blockquote>Review text</blockquote><figcaption>Name · Verified buyer · Month YYYY</figcaption></figure>
     </div>
+    <a class="btn btn-dark" href="/review/" style="width:auto;margin-top:24px">Write a review</a>
     <p class="review-note">Customers who review an order get 15% off their next one, whether the review is positive or negative.</p>
   </div>
 </section>
+-->
 
 <!-- GUIDES -->
 <section id="guides" class="section">
@@ -693,7 +694,7 @@ footer{padding-top:44px;padding-bottom:56px;display:flex;flex-direction:column;g
 <footer class="wrap">
   <div class="foot-top">
     <a class="logo" href="#top"><svg width="18" height="23" aria-hidden="true"><use href="#mark"/></svg>SCRUFF RELIEF</a>
-    <div class="foot-links"><a href="#shop">Shop</a><a href="/beard-check/">Beard check</a><a href="#learn">Learn</a><a href="/learn/">Guides</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/order/">Track your order</a><a href="mailto:support@scruffrelief.com">Contact</a></div>
+    <div class="foot-links"><a href="#shop">Shop</a><a href="/beard-check/">Beard check</a><a href="#learn">Learn</a><a href="/learn/">Guides</a><a href="#faq">FAQ</a><a href="/shipping-returns/">Shipping &amp; returns</a><a href="/order/">Track your order</a><a href="mailto:support@scruffrelief.com">Contact</a></div>
   </div>
   <p style="line-height:1.6;max-width:860px">Scruff Relief is a cosmetic product. It is not intended to diagnose, treat, cure or prevent any disease. If you have a diagnosed skin condition, talk to your dermatologist before use. Patch test any new product. Questions, or a reaction to report? Email <a href="mailto:support@scruffrelief.com">support@scruffrelief.com</a>.</p>
   <div>© 2026 Scruff Relief · scruffrelief.com</div>
